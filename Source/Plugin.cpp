@@ -217,7 +217,8 @@ struct Editor : AudioProcessorEditor, Timer {
             button(slots[i], "+", [this, i] {
                 PopupMenu m; m.addItem(1, "None");
                 for (int t = 1; t < 8; ++t) m.addItem(t + 1, fxNames[t]);
-                m.showMenuAsync(PopupMenu::Options().withTargetComponent(slots[i]), [safe = Component::SafePointer<Editor>(this), i](int r) { if (safe != nullptr && r > 0) { safe->set("fx" + String(i), r - 1); safe->update(); } });
+                Component::SafePointer<Editor> safe(this);
+                m.showMenuAsync(PopupMenu::Options().withTargetComponent(slots[i]), [safe, i](int r) { if (safe != nullptr && r > 0) { safe->set("fx" + String(i), r - 1); safe->update(); } });
             });
             button(bands[i], StringArray { "Low", "Mid", "High" }[i], [this, i] { band = i; linkEq(); update(); });
             slider(amts[i], false); aa[i] = link("amt" + String(i), amts[i]); slider(eqs[i], true);

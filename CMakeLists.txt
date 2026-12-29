@@ -5,7 +5,7 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 include(FetchContent)
 FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.4 GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(JUCE)
-juce_add_plugin(Synth PRODUCT_NAME "Sutkiewicz Synth" COMPANY_NAME "Sutkiewicz"
+juce_add_plugin(Synth PRODUCT_NAME "Sutkiewicz Synth" COMPANY_NAME "s1ncerely"
   PLUGIN_MANUFACTURER_CODE Sutk PLUGIN_CODE Sksn FORMATS VST3
   IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE VST3_CATEGORIES Instrument Synth)
 file(GLOB ASSETS Assets/*)
